@@ -1,0 +1,84 @@
+/* Mobile d'abord : styles de base pour téléphone (360 px) */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f5f7fa;
+}
+
+/* En-tête : colonne sur téléphone */
+.entete {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #1f3a5f;
+  color: #fff;
+}
+.logo { margin: 0; font-weight: 700; font-size: 1.2rem; }
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu a { color: #fff; }
+
+.accueil { padding: 2rem 1rem; text-align: center; background: #fff; }
+.accueil h1 { margin: 0 0 0.5rem; color: #1f3a5f; font-size: 1.6rem; }
+.accueil p { margin: 0.25rem 0; }
+
+.contenu { padding: 1.5rem 1rem; max-width: 1100px; margin: 0 auto; }
+
+/* Chiffres clés : grille 2 colonnes sur téléphone */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+.chiffres li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 0.5rem;
+}
+.chiffres strong { font-size: 1.4rem; color: #1f3a5f; }
+
+/* Tableau : défile dans son cadre si l'écran est trop étroit */
+.tableau { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+th, td { padding: 0.5rem; border: 1px solid #dde3ea; text-align: left; }
+th { background: #e8eef5; }
+
+.une { border-left: 4px solid #0e7c86; background: #fff; }
+.une h3 { margin: 0; }
+.statut { font-weight: 700; color: #b00020; }
+
+/* Formulaire : un champ par ligne */
+.formulaire { display: flex; flex-direction: column; gap: 0.4rem; max-width: 500px; }
+input, select, button { font: inherit; padding: 0.5rem; }
+button { margin-top: 0.5rem; background: #1f3a5f; color: #fff; border: none; cursor: pointer; }
+
+.lieu { font-weight: 600; }
+
+.pied { padding: 1rem; text-align: center; background: #1f3a5f; color: #fff; }
+
+/* Ordinateur : en-tête sur une ligne, 5 chiffres côte à côte */
+@media (min-width: 768px) {
+  .entete { flex-direction: row; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+  .accueil h1 { font-size: 2.2rem; }
+  .chiffres { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Infos pratiques : image et libellé sur leur propre ligne */
+.contenu > img, .contenu > label { display: block; margin: 0.5rem 0; }
